@@ -30,12 +30,12 @@ extension VNCProtocol.SetDesktopSize {
 		data.append(messageType)
 		data.appendPadding(length: 1)
 
-		var bounds: NSRect = .zero
+		var bounds: CGRect = .null
 
 		self.desktopSizes.forEach { desktopSize in
-			let desktopRect = NSRect(x: CGFloat(desktopSize.posX), y: CGFloat(desktopSize.posY), width: CGFloat(desktopSize.width), height: CGFloat(desktopSize.height))
+			let desktopRect = CGRect(x: CGFloat(desktopSize.posX), y: CGFloat(desktopSize.posY), width: CGFloat(desktopSize.width), height: CGFloat(desktopSize.height))
 
-			bounds = NSUnionRect(bounds, desktopRect)
+			bounds = bounds.union(desktopRect)
 		}
 
 		data.append(UInt16(bounds.size.width), bigEndian: true)
